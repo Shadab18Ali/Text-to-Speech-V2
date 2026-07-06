@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b10" />
+  <meta name="description" content="VoiceCraft is a static, multilingual text-to-speech studio with 3D effects, presets, chunked playback, and browser-based audio export helpers." />
+  <title>VoiceCraft — 3D Text to Speech Studio</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="ambient-orb orb-one"></div>
+  <div class="ambient-orb orb-two"></div>
+  <div class="ambient-orb orb-three"></div>
+  <div class="bg-grid"></div>
+  <div class="noise-layer"></div>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="logo" href="#top" aria-label="VoiceCraft home">
+        <span class="logo-cube" aria-hidden="true"><span></span></span>
+        <span class="logo-text">VoiceCraft</span>
+      </a>
+      <nav class="header-actions" aria-label="Quick actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme">☾</button>
+        <button id="installBtn" class="pill-btn" type="button" hidden>Install App</button>
+        <span class="header-badge">Studio v3</span>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Static · Private · Multilingual</p>
+        <h1 class="hero-title">
+          <span>Craft speech</span>
+          <span>with cinematic <em>depth.</em></span>
+        </h1>
+        <p class="hero-sub">A browser-only TTS studio with 3D controls, voice presets, chunked playback, and smart export options.</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="holo-card">
+          <div class="wave-bars">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="holo-ring"></div>
+          <div class="holo-disc">TTS</div>
+        </div>
+      </div>
+    </section>
+
+    <main class="card tilt-card" aria-labelledby="composerTitle">
+      <div class="card-glow"></div>
+      <div class="card-topline">
+        <div>
+          <p class="eyebrow">Composer</p>
+          <h2 id="composerTitle">Text to Speech</h2>
+        </div>
+        <div class="metric-strip" aria-live="polite">
+          <span id="wordCount">0 words</span>
+          <span id="durationEstimate">~0 sec</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="textInput">
+          <span class="label-icon">✦</span> Your Text
+          <span class="char-counter" id="charCounter">0 / 5000</span>
+        </label>
+        <textarea id="textInput" class="text-area" placeholder="Paste your script, notes, captions, dialogue, or narration here..." maxlength="5000" rows="7" aria-describedby="textHelp"></textarea>
+        <div id="textHelp" class="textarea-tools">
+          <button id="sampleBtn" class="mini-btn" type="button">Paste Sample</button>
+          <button id="clearBtn" class="mini-btn" type="button">Clear Text</button>
+          <span>Tip: Ctrl/Cmd + Enter to speak</span>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label class="field-label" for="languageSelect"><span class="label-icon">◎</span> Language</label>
+          <div class="select-wrap">
+            <select id="languageSelect" class="select-input">
+              <option value="en-US">🇺🇸 English (US)</option>
+              <option value="en-GB">🇬🇧 English (UK)</option>
+              <option value="hi-IN">🇮🇳 Hindi</option>
+              <option value="es-ES">🇪🇸 Spanish</option>
+              <option value="fr-FR">🇫🇷 French</option>
+              <option value="de-DE">🇩🇪 German</option>
+              <option value="ja-JP">🇯🇵 Japanese</option>
+              <option value="zh-CN">🇨🇳 Chinese (Simplified)</option>
+              <option value="pt-BR">🇧🇷 Portuguese (BR)</option>
+              <option value="ar-SA">🇸🇦 Arabic</option>
+              <option value="ko-KR">🇰🇷 Korean</option>
+              <option value="ru-RU">🇷🇺 Russian</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="voiceSearch"><span class="label-icon">⌕</span> Voice Search</label>
+          <input id="voiceSearch" class="text-input" type="search" placeholder="Search voice or locale..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="voiceSelect"><span class="label-icon">◈</span> Voice</label>
+        <div class="select-wrap">
+          <select id="voiceSelect" class="select-input"><option value="">Loading voices...</option></select>
+          <span class="select-arrow">▾</span>
+        </div>
+      </div>
+
+      <div class="sliders-grid">
+        <div class="slider-group glass-panel">
+          <label class="field-label"><span class="label-icon">⟳</span> Speed <span class="slider-val" id="rateVal">1.0×</span></label>
+          <input type="range" id="rateSlider" class="slider" min="0.5" max="2" step="0.1" value="1" />
+        </div>
+        <div class="slider-group glass-panel">
+          <label class="field-label"><span class="label-icon">♩</span> Pitch <span class="slider-val" id="pitchVal">1.0</span></label>
+          <input type="range" id="pitchSlider" class="slider" min="0.5" max="2" step="0.1" value="1" />
+        </div>
+        <div class="slider-group glass-panel">
+          <label class="field-label"><span class="label-icon">▶</span> Volume <span class="slider-val" id="volVal">100%</span></label>
+          <input type="range" id="volSlider" class="slider" min="0" max="1" step="0.05" value="1" />
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <button id="savePresetBtn" class="mini-btn strong" type="button">Save Preset</button>
+        <label class="sr-only" for="presetSelect">Saved presets</label>
+        <select id="presetSelect" class="preset-select" aria-label="Saved presets"><option value="">Load preset...</option></select>
+        <button id="deletePresetBtn" class="mini-btn" type="button">Delete</button>
+      </div>
+
+      <div class="action-row">
+        <button id="speakBtn" class="btn btn-primary" type="button"><span class="btn-icon">▶</span><span class="btn-label">Speak</span></button>
+        <button id="pauseBtn" class="btn btn-ghost" type="button" disabled><span class="btn-icon">Ⅱ</span><span class="btn-label">Pause</span></button>
+        <button id="resumeBtn" class="btn btn-ghost" type="button" disabled><span class="btn-icon">↻</span><span class="btn-label">Resume</span></button>
+        <button id="stopBtn" class="btn btn-ghost" type="button" disabled><span class="btn-icon">■</span><span class="btn-label">Stop</span></button>
+        <button id="downloadBtn" class="btn btn-accent" type="button"><span class="btn-icon">↓</span><span class="btn-label">Download Audio</span></button>
+      </div>
+
+      <div class="status-bar" id="statusBar" role="status" aria-live="polite">
+        <div class="status-dot ready" id="statusDot"></div>
+        <span id="statusText">Ready - select language and enter text</span>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="audio-player-wrap" id="audioPlayerWrap" hidden>
+        <label class="field-label"><span class="label-icon">◈</span> Generated Audio Preview</label>
+        <audio id="audioPlayer" controls class="audio-player"></audio>
+        <p class="audio-hint">Browser speech export is limited by browser/OS rules. For short text, VoiceCraft can use a Google TTS MP3 link. For long text, split into chunks for best results.</p>
+      </div>
+    </main>
+
+    <section class="feature-grid" aria-label="VoiceCraft features">
+      <article class="feature-card"><span>01</span><h3>Chunked playback</h3><p>Long scripts are split into sentence-sized speech chunks for smoother playback.</p></article>
+      <article class="feature-card"><span>02</span><h3>3D interface</h3><p>Layered cards, depth shadows, glowing controls, and subtle motion make it feel premium.</p></article>
+      <article class="feature-card"><span>03</span><h3>Installable PWA</h3><p>Add it to your home screen and keep using it from GitHub Pages.</p></article>
+    </section>
+
+    <footer class="site-footer">
+      <p>VoiceCraft · Static TTS studio · No API keys · Works on GitHub Pages</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

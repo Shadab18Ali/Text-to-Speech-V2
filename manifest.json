@@ -1,0 +1,12 @@
+{
+  "name": "VoiceCraft TTS Studio",
+  "short_name": "VoiceCraft",
+  "description": "A static multilingual text-to-speech studio with 3D effects and presets.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080b10",
+  "theme_color": "#080b10",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
